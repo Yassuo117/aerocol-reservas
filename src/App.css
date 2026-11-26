@@ -38,8 +38,9 @@
 .resultados { margin: 30px 0; }
 .cabecera-resultados { margin-bottom: 14px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .lista-vuelos { display: grid; gap: 12px; }
-.tarjeta-vuelo { padding: 20px 22px; display: grid; grid-template-columns: 110px 1.2fr 1fr 170px; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--borde); border-radius: 16px; transition: .2s ease; }
+.tarjeta-vuelo { padding: 20px 22px; display: grid; grid-template-columns: 100px 1.2fr 1fr 160px 122px; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--borde); border-radius: 16px; transition: .2s ease; }
 .tarjeta-vuelo:hover { transform: translateY(-2px); border-color: #8bb7e8; box-shadow: 0 12px 26px rgba(25, 62, 108, .1); }
+.tarjeta-vuelo.seleccionada { border: 2px solid var(--azul-claro); background: #f5f9ff; box-shadow: 0 10px 28px rgba(13, 97, 200, .13); }
 .vuelo-hora, .vuelo-avion, .vuelo-precio { display: grid; gap: 3px; }
 .vuelo-hora strong { color: var(--azul); font-size: 1.45rem; }
 .vuelo-hora span, .vuelo-avion span, .vuelo-precio span { color: var(--gris); font-size: .76rem; }
@@ -48,6 +49,29 @@
 .linea-vuelo span { position: absolute; left: 50%; top: 50%; padding: 0 7px; color: var(--azul-claro); background: #fff; transform: translate(-50%, -50%); }
 .vuelo-precio { text-align: right; }
 .vuelo-precio strong { color: var(--azul); font-size: 1.15rem; }
+.boton-ver, .boton-reservar { min-height: 43px; padding: 0 17px; color: #fff; background: var(--azul); border: 0; border-radius: 10px; font-weight: 800; }
+.tarjeta-vuelo.seleccionada .boton-ver { color: var(--azul); background: var(--amarillo); }
+.reserva-panel { margin-bottom: 30px; }
+.detalle-vuelo { margin: -4px 0 24px; padding: 18px; display: grid; grid-template-columns: 1.2fr 1fr .7fr 1fr; gap: 20px; background: #f2f7fd; border-radius: 13px; }
+.detalle-vuelo > div { display: grid; gap: 4px; }
+.detalle-vuelo span { color: var(--gris); font-size: .75rem; }
+.detalle-vuelo strong { color: var(--azul); }
+.formulario-reserva { display: grid; grid-template-columns: 1.4fr .6fr; gap: 22px; }
+.campo-formulario { display: grid; gap: 9px; color: #3a455a; font-size: .88rem; font-weight: 750; }
+.campo-formulario input[type='text'] { min-height: 48px; padding: 0 14px; border: 1px solid #bdc8d8; border-radius: 11px; outline: none; }
+.campo-formulario input[type='text']:focus { border-color: var(--azul-claro); box-shadow: 0 0 0 3px rgba(13,97,200,.13); }
+.contador { height: 48px; display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; text-align: center; border: 1px solid #bdc8d8; border-radius: 11px; overflow: hidden; }
+.contador button { height: 100%; color: var(--azul); background: #edf5ff; border: 0; font-size: 1.2rem; font-weight: 900; }
+.opciones-clase { grid-column: 1 / -1; padding: 0; border: 0; }
+.opciones-clase legend { margin-bottom: 9px; }
+.opciones-clase > label { min-height: 54px; margin-right: 10px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #bdc8d8; border-radius: 11px; cursor: pointer; }
+.opciones-clase > label.clase-activa { border-color: var(--azul-claro); background: #edf5ff; }
+.opciones-clase small { color: var(--gris); }
+.resumen-total { padding: 18px; display: grid; gap: 2px; background: #fff8dc; border: 1px solid #f0d574; border-radius: 13px; }
+.resumen-total span, .resumen-total small { color: #6c6040; font-size: .78rem; }
+.resumen-total strong { color: var(--azul); font-size: 1.45rem; }
+.boton-reservar { min-height: 100%; font-size: 1rem; }
+.boton-reservar:disabled { cursor: not-allowed; color: #8c94a2; background: #e2e6ec; }
 .estado-inicial, .sin-resultados { text-align: center; color: var(--gris); }
 .estado-inicial h2, .sin-resultados h3 { margin: 10px 0 5px; color: var(--tinta); }
 .estado-inicial p, .sin-resultados p { margin: 0; }
@@ -61,6 +85,12 @@
   .tarjeta-vuelo { grid-template-columns: 1fr 1fr; }
   .vuelo-trayecto { order: -1; grid-column: 1 / -1; }
   .vuelo-precio { text-align: left; }
+  .boton-ver { grid-column: 1 / -1; }
+  .detalle-vuelo { grid-template-columns: 1fr 1fr; }
+  .formulario-reserva { grid-template-columns: 1fr; }
+  .opciones-clase { grid-column: auto; }
+  .opciones-clase > label { margin: 0 0 8px; display: flex; }
+  .boton-reservar { min-height: 50px; }
 }
 
 @media (max-width: 470px) {
@@ -70,4 +100,6 @@
   .panel { padding: 19px; }
   .tarjeta-vuelo { grid-template-columns: 1fr; gap: 12px; }
   .vuelo-trayecto { grid-column: auto; }
+  .boton-ver { grid-column: auto; }
+  .detalle-vuelo { grid-template-columns: 1fr; }
 }

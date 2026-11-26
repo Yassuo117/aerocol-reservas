@@ -1,8 +1,8 @@
 import { formatoPrecio } from '../data/vuelos.js'
 
-export default function TarjetaVuelo({ vuelo }) {
+export default function TarjetaVuelo({ vuelo, seleccionado, onSeleccionar }) {
   return (
-    <article className="tarjeta-vuelo">
+    <article className={`tarjeta-vuelo ${seleccionado ? 'seleccionada' : ''}`}>
       <div className="vuelo-hora">
         <strong>{vuelo.hora}</strong>
         <span>Salida</span>
@@ -20,6 +20,9 @@ export default function TarjetaVuelo({ vuelo }) {
         <span>Desde</span>
         <strong>{formatoPrecio(vuelo.precio)}</strong>
       </div>
+      <button className="boton-ver" type="button" onClick={() => onSeleccionar(vuelo)}>
+        {seleccionado ? 'Seleccionado' : 'Ver vuelo'}
+      </button>
     </article>
   )
 }

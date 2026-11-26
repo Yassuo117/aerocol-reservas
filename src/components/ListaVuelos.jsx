@@ -1,6 +1,6 @@
 import TarjetaVuelo from './TarjetaVuelo.jsx'
 
-export default function ListaVuelos({ vuelos, rutaLista, nombreOrigen, nombreDestino }) {
+export default function ListaVuelos({ vuelos, rutaLista, nombreOrigen, nombreDestino, seleccionado, onSeleccionar }) {
   if (!rutaLista) {
     return (
       <section className="panel estado-inicial">
@@ -22,7 +22,14 @@ export default function ListaVuelos({ vuelos, rutaLista, nombreOrigen, nombreDes
 
       {vuelos.length > 0 ? (
         <div className="lista-vuelos">
-          {vuelos.map((vuelo) => <TarjetaVuelo key={vuelo.id} vuelo={vuelo} />)}
+          {vuelos.map((vuelo) => (
+            <TarjetaVuelo
+              key={vuelo.id}
+              vuelo={vuelo}
+              seleccionado={seleccionado?.id === vuelo.id}
+              onSeleccionar={onSeleccionar}
+            />
+          ))}
         </div>
       ) : (
         <div className="panel sin-resultados">

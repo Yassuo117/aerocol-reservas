@@ -4,14 +4,30 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import SelectorRuta from './components/SelectorRuta.jsx'
 import ListaVuelos from './components/ListaVuelos.jsx'
+import FormularioReserva from './components/FormularioReserva.jsx'
 import { CIUDADES, VUELOS, nombreCiudad } from './data/vuelos.js'
 
 export default function App() {
   const [origen, setOrigen] = useState('')
   const [destino, setDestino] = useState('')
+  const [seleccionado, setSeleccionado] = useState(null)
 
   const rutaLista = Boolean(origen && destino)
   const vuelosDeRuta = VUELOS.filter((vuelo) => vuelo.origen === origen && vuelo.destino === destino)
+
+  function cambiarOrigen(valor) {
+    setOrigen(valor)
+    setSeleccionado(null)
+  }
+
+  function cambiarDestino(valor) {
+    setDestino(valor)
+    setSeleccionado(null)
+  }
+
+  function reservar(reserva) {
+    console.log('Reserva lista', reserva)
+  }
 
   return (
     <div className="app">
@@ -30,8 +46,8 @@ export default function App() {
           ciudades={CIUDADES}
           origen={origen}
           destino={destino}
-          onOrigen={setOrigen}
-          onDestino={setDestino}
+          onOrigen={cambiarOrigen}
+          onDestino={cambiarDestino}
         />
 
         <ListaVuelos
@@ -39,7 +55,11 @@ export default function App() {
           rutaLista={rutaLista}
           nombreOrigen={nombreCiudad(origen)}
           nombreDestino={nombreCiudad(destino)}
+          seleccionado={seleccionado}
+          onSeleccionar={setSeleccionado}
         />
+
+        {seleccionado && <FormularioReserva vuelo={seleccionado} onReservar={reservar} />}
       </main>
       <Footer />
     </div>
