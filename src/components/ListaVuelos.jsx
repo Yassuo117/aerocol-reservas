@@ -1,6 +1,15 @@
 import TarjetaVuelo from './TarjetaVuelo.jsx'
 
-export default function ListaVuelos({ vuelos, rutaLista, nombreOrigen, nombreDestino, seleccionado, onSeleccionar }) {
+export default function ListaVuelos({
+  vuelos,
+  rutaLista,
+  nombreOrigen,
+  nombreDestino,
+  seleccionado,
+  onSeleccionar,
+  orden,
+  onOrden,
+}) {
   if (!rutaLista) {
     return (
       <section className="panel estado-inicial">
@@ -18,6 +27,15 @@ export default function ListaVuelos({ vuelos, rutaLista, nombreOrigen, nombreDes
           <p className="eyebrow">{nombreOrigen} → {nombreDestino}</p>
           <h2>{vuelos.length} {vuelos.length === 1 ? 'vuelo disponible' : 'vuelos disponibles'}</h2>
         </div>
+        <label className="control-orden">
+          <span>Ordenar por</span>
+          <select value={orden} onChange={(evento) => onOrden(evento.target.value)}>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="hora">Hora de salida</option>
+            <option value="avion">Avión (A–Z)</option>
+          </select>
+        </label>
       </div>
 
       {vuelos.length > 0 ? (

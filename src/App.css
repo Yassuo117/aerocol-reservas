@@ -37,6 +37,8 @@
 .flecha-ruta { padding-bottom: 13px; color: var(--azul-claro); font-size: 1.5rem; font-weight: 800; }
 .resultados { margin: 30px 0; }
 .cabecera-resultados { margin-bottom: 14px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.control-orden { min-width: 235px; display: grid; gap: 6px; color: var(--gris); font-size: .76rem; font-weight: 750; }
+.control-orden select { min-height: 43px; }
 .lista-vuelos { display: grid; gap: 12px; }
 .tarjeta-vuelo { padding: 20px 22px; display: grid; grid-template-columns: 100px 1.2fr 1fr 160px 122px; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--borde); border-radius: 16px; transition: .2s ease; }
 .tarjeta-vuelo:hover { transform: translateY(-2px); border-color: #8bb7e8; box-shadow: 0 12px 26px rgba(25, 62, 108, .1); }
@@ -106,6 +108,8 @@
   .vuelo-trayecto { order: -1; grid-column: 1 / -1; }
   .vuelo-precio { text-align: left; }
   .boton-ver { grid-column: 1 / -1; }
+  .cabecera-resultados { align-items: stretch; flex-direction: column; }
+  .control-orden { min-width: 0; }
   .detalle-vuelo { grid-template-columns: 1fr 1fr; }
   .formulario-reserva { grid-template-columns: 1fr; }
   .opciones-clase { grid-column: auto; }

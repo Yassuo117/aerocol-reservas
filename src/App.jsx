@@ -23,11 +23,18 @@ export default function App() {
   const [origen, setOrigen] = useState('')
   const [destino, setDestino] = useState('')
   const [seleccionado, setSeleccionado] = useState(null)
+  const [orden, setOrden] = useState('precio-asc')
   const [reservas, setReservas] = useState(cargarReservas)
   const [mensaje, setMensaje] = useState('')
 
   const rutaLista = Boolean(origen && destino)
   const vuelosDeRuta = VUELOS.filter((vuelo) => vuelo.origen === origen && vuelo.destino === destino)
+  const vuelosOrdenados = [...vuelosDeRuta].sort((a, b) => {
+    if (orden === 'precio-desc') return b.precio - a.precio
+    if (orden === 'hora') return a.hora.localeCompare(b.hora)
+    if (orden === 'avion') return a.avion.localeCompare(b.avion)
+    return a.precio - b.precio
+  })
 
   function cambiarOrigen(valor) {
     setOrigen(valor)
@@ -86,12 +93,14 @@ export default function App() {
         />
 
         <ListaVuelos
-          vuelos={vuelosDeRuta}
+          vuelos={vuelosOrdenados}
           rutaLista={rutaLista}
           nombreOrigen={nombreCiudad(origen)}
           nombreDestino={nombreCiudad(destino)}
           seleccionado={seleccionado}
           onSeleccionar={setSeleccionado}
+          orden={orden}
+          onOrden={setOrden}
         />
 
         {seleccionado && <FormularioReserva vuelo={seleccionado} onReservar={reservar} />}
