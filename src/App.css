@@ -72,6 +72,26 @@
 .resumen-total strong { color: var(--azul); font-size: 1.45rem; }
 .boton-reservar { min-height: 100%; font-size: 1rem; }
 .boton-reservar:disabled { cursor: not-allowed; color: #8c94a2; background: #e2e6ec; }
+.reservas-seccion { margin: 38px 0; }
+.titulo-reservas { margin-bottom: 15px; }
+.cantidad-reservas { min-width: 28px; height: 28px; margin-left: 6px; display: inline-grid; place-items: center; color: #fff; background: var(--azul-claro); border-radius: 999px; font-size: .82rem; vertical-align: middle; }
+.reservas-vacias { margin-top: 0; text-align: center; color: var(--gris); }
+.reservas-vacias > span { font-size: 2rem; }
+.reservas-vacias h3 { margin: 10px 0 5px; color: var(--tinta); }
+.reservas-vacias p { margin: 0; }
+.lista-reservas { display: grid; gap: 11px; }
+.tarjeta-reserva { padding: 17px 19px; display: grid; grid-template-columns: 1.3fr .8fr 1fr .8fr 44px; align-items: center; gap: 18px; background: #fff; border: 1px solid var(--borde); border-radius: 15px; }
+.reserva-identidad { display: flex; align-items: center; gap: 11px; }
+.reserva-icono { width: 38px; height: 38px; display: grid; place-items: center; color: #fff; background: var(--azul); border-radius: 10px; }
+.reserva-identidad p { margin: 0 0 3px; color: var(--gris); font-size: .77rem; }
+.reserva-dato { display: grid; gap: 3px; }
+.reserva-dato span, .reserva-dato small { color: var(--gris); font-size: .72rem; }
+.reserva-dato strong { font-size: .88rem; }
+.reserva-total strong { color: var(--azul); }
+.boton-eliminar { width: 40px; height: 40px; border: 0; border-radius: 10px; background: #fff0f0; transition: .2s; }
+.boton-eliminar:hover { background: #ffdada; transform: scale(1.05); }
+.notificacion { position: fixed; right: 24px; bottom: 24px; z-index: 10; padding: 14px 18px; color: #fff; background: #126b45; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.2); font-weight: 750; animation: aparecer .25s ease; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } }
 .estado-inicial, .sin-resultados { text-align: center; color: var(--gris); }
 .estado-inicial h2, .sin-resultados h3 { margin: 10px 0 5px; color: var(--tinta); }
 .estado-inicial p, .sin-resultados p { margin: 0; }
@@ -91,6 +111,9 @@
   .opciones-clase { grid-column: auto; }
   .opciones-clase > label { margin: 0 0 8px; display: flex; }
   .boton-reservar { min-height: 50px; }
+  .tarjeta-reserva { grid-template-columns: 1fr 1fr; }
+  .reserva-identidad { grid-column: 1 / -1; }
+  .boton-eliminar { justify-self: end; }
 }
 
 @media (max-width: 470px) {
@@ -102,4 +125,8 @@
   .vuelo-trayecto { grid-column: auto; }
   .boton-ver { grid-column: auto; }
   .detalle-vuelo { grid-template-columns: 1fr; }
+  .tarjeta-reserva { grid-template-columns: 1fr auto; }
+  .reserva-dato { grid-column: 1 / -1; }
+  .boton-eliminar { grid-column: 2; grid-row: 1; }
+  .notificacion { left: 12px; right: 12px; bottom: 12px; }
 }

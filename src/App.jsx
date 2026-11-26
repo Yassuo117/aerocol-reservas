@@ -5,12 +5,26 @@ import Footer from './components/Footer.jsx'
 import SelectorRuta from './components/SelectorRuta.jsx'
 import ListaVuelos from './components/ListaVuelos.jsx'
 import FormularioReserva from './components/FormularioReserva.jsx'
+import MisReservas from './components/MisReservas.jsx'
 import { CIUDADES, VUELOS, nombreCiudad } from './data/vuelos.js'
+
+const CLAVE_RESERVAS = 'aerocol-reservas'
+
+function cargarReservas() {
+  try {
+    const guardadas = localStorage.getItem(CLAVE_RESERVAS)
+    return guardadas ? JSON.parse(guardadas) : []
+  } catch {
+    return []
+  }
+}
 
 export default function App() {
   const [origen, setOrigen] = useState('')
   const [destino, setDestino] = useState('')
   const [seleccionado, setSeleccionado] = useState(null)
+  const [reservas, setReservas] = useState(cargarReservas)
+  const [mensaje, setMensaje] = useState('')
 
   const rutaLista = Boolean(origen && destino)
   const vuelosDeRuta = VUELOS.filter((vuelo) => vuelo.origen === origen && vuelo.destino === destino)
@@ -26,7 +40,28 @@ export default function App() {
   }
 
   function reservar(reserva) {
-    console.log('Reserva lista', reserva)
+    const nuevaReserva = {
+      ...reserva,
+      id: crypto.randomUUID(),
+      fecha: new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium' }).format(new Date()),
+    }
+
+    setReservas((anteriores) => {
+      const actualizadas = [...anteriores, nuevaReserva]
+      localStorage.setItem(CLAVE_RESERVAS, JSON.stringify(actualizadas))
+      return actualizadas
+    })
+
+    setMensaje(`Reserva de ${reserva.nombre} guardada correctamente`)
+    setTimeout(() => setMensaje(''), 3200)
+  }
+
+  function eliminarReserva(id) {
+    setReservas((anteriores) => {
+      const actualizadas = anteriores.filter((reserva) => reserva.id !== id)
+      localStorage.setItem(CLAVE_RESERVAS, JSON.stringify(actualizadas))
+      return actualizadas
+    })
   }
 
   return (
@@ -60,7 +95,10 @@ export default function App() {
         />
 
         {seleccionado && <FormularioReserva vuelo={seleccionado} onReservar={reservar} />}
+
+        <MisReservas reservas={reservas} onEliminar={eliminarReserva} />
       </main>
+      {mensaje && <div className="notificacion" role="status">✅ {mensaje}</div>}
       <Footer />
     </div>
   )
