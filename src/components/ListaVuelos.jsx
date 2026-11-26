@@ -1,0 +1,36 @@
+import TarjetaVuelo from './TarjetaVuelo.jsx'
+
+export default function ListaVuelos({ vuelos, rutaLista, nombreOrigen, nombreDestino }) {
+  if (!rutaLista) {
+    return (
+      <section className="panel estado-inicial">
+        <span className="estado-icono">🗺️</span>
+        <h2>Elige un origen y un destino</h2>
+        <p>Te mostraremos los vuelos disponibles para esa ruta.</p>
+      </section>
+    )
+  }
+
+  return (
+    <section className="resultados">
+      <div className="cabecera-resultados">
+        <div>
+          <p className="eyebrow">{nombreOrigen} → {nombreDestino}</p>
+          <h2>{vuelos.length} {vuelos.length === 1 ? 'vuelo disponible' : 'vuelos disponibles'}</h2>
+        </div>
+      </div>
+
+      {vuelos.length > 0 ? (
+        <div className="lista-vuelos">
+          {vuelos.map((vuelo) => <TarjetaVuelo key={vuelo.id} vuelo={vuelo} />)}
+        </div>
+      ) : (
+        <div className="panel sin-resultados">
+          <span>🛬</span>
+          <h3>No encontramos vuelos para esta ruta</h3>
+          <p>Prueba con otra combinación de ciudades.</p>
+        </div>
+      )}
+    </section>
+  )
+}
