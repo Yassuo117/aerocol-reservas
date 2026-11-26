@@ -9,7 +9,7 @@ export const CIUDADES = [
 
 export const VUELOS = [
   { id: 'v1', origen: 'CTG', destino: 'BOG', avion: 'Airbus A320', hora: '06:30', precio: 320000 },
-  { id: 'v2', origen: 'CTG', destino: 'BOG', avion: 'Boeing 737', hora: '14:20', precio: 385000 },
+  { id: 'v2', origen: 'CTG', destino: 'BOG', avion: 'Boeing 737', hora: '05:20', precio: 385000 },
   { id: 'v3', origen: 'BOG', destino: 'CTG', avion: 'Airbus A319', hora: '08:15', precio: 340000 },
   { id: 'v4', origen: 'MDE', destino: 'BOG', avion: 'ATR 72', hora: '09:05', precio: 260000 },
   { id: 'v5', origen: 'BAQ', destino: 'CLO', avion: 'Airbus A320', hora: '11:40', precio: 430000 },
